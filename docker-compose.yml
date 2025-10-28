@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: field_service_postgres
+    environment:
+      POSTGRES_DB: field_service_db
+      POSTGRES_USER: field_service_user
+      POSTGRES_PASSWORD: field_service_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - field_service_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: field_service_backend
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: field_service_db
+      DB_USER: field_service_user
+      DB_PASSWORD: field_service_password
+      JWT_SECRET: your_super_secret_jwt_key_here
+      JWT_EXPIRES_IN: 24h
+      CORS_ORIGIN: http://localhost:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - field_service_network
+    command: npm run dev
+
+  # Redis pour le cache (optionnel)
+  redis:
+    image: redis:7-alpine
+    container_name: field_service_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - field_service_network
+
+volumes:
+  postgres_data:
+
+networks:
+  field_service_network:
+    driver: bridge
