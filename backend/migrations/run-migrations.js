@@ -94,7 +94,9 @@ const runMigrations = async () => {
       '003_create_sync_logs.sql',
       '004_create_activity_logs.sql',
       '005_create_status_mapping.sql',
-      '006_create_app_config.sql'
+      '006_create_app_config.sql',
+      '007_create_signatures.sql',
+      '008_create_photos.sql'
     ];
 
     for (const migration of migrations) {

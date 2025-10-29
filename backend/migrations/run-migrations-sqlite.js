@@ -127,6 +127,32 @@ const runMigrations = async () => {
       );
     `);
 
+    // Créer la table signatures
+    await runMigration(`
+      CREATE TABLE IF NOT EXISTS signatures (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id INTEGER NOT NULL,
+        signature_base64 TEXT NOT NULL,
+        signed_by TEXT NOT NULL,
+        signed_on DATETIME NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
+    // Créer la table photos
+    await runMigration(`
+      CREATE TABLE IF NOT EXISTS photos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id INTEGER NOT NULL,
+        photo_base64 TEXT NOT NULL,
+        description TEXT,
+        file_name TEXT,
+        file_size INTEGER,
+        mime_type TEXT DEFAULT 'image/jpeg',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
     // Insérer des données de test
     await runMigration(`
       INSERT OR IGNORE INTO odoo_instances (name, url, database, username, password, is_default, is_active)

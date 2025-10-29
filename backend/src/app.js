@@ -11,6 +11,8 @@ const authRoutes = require('./routes/auth');
 const technicianRoutes = require('./routes/technicians');
 const odooInstanceRoutes = require('./routes/odoo-instances');
 const odooRoutes = require('./routes/odoo');
+const signatureRoutes = require('./routes/signatures');
+const photoRoutes = require('./routes/photos');
 
 // Import des middlewares
 const { testConnection } = require('./config/database-sqlite');
@@ -83,6 +85,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/technicians', technicianRoutes);
 app.use('/api/odoo-instances', odooInstanceRoutes);
 app.use('/api/odoo', odooRoutes);
+app.use('/api/signatures', signatureRoutes);
+app.use('/api/photos', photoRoutes);
 
 // Route 404 pour les endpoints non trouvés
 app.use('*', (req, res) => {
